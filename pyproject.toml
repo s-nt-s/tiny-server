@@ -7,7 +7,7 @@ name = "another-server"
 version = "0.1.2"
 description = "A small WSGI-compatible JSON HTTP server"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "s-nt-s", email = "santos82h@gmail.com" }]
