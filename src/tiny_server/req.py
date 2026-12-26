@@ -3,7 +3,7 @@ from urllib.error import HTTPError
 from typing import Any, Optional, TypeVar, MutableMapping
 from json.decoder import JSONDecodeError
 from http.cookiejar import CookieJar
-from urllib.request import HTTPCookieProcessor, build_opener
+from urllib.request import HTTPCookieProcessor, ProxyHandler, build_opener
 from urllib.request import Request
 from collections.abc import Mapping
 from urllib.parse import urlencode, urlsplit, urlunsplit
@@ -97,10 +97,15 @@ class Req:
     def __init__(
         self,
         headers: Optional[MutableMapping[str, str]] = None,
+        proxy: Optional[str] = None
     ):
-        self.__opener = build_opener(
-            HTTPCookieProcessor(CookieJar())
-        )
+        handlers = [HTTPCookieProcessor(CookieJar())]
+        if proxy is not None:
+            handlers.append(ProxyHandler({
+                "http": proxy,
+                "https": proxy,
+            }))
+        self.__opener = build_opener(*handlers)
         self.__default_headers = headers or {}
 
     @staticmethod

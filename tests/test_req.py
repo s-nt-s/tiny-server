@@ -155,3 +155,30 @@ def test_form_type_accepts_pre_encoded_text():
     assert request_data.content_type == (
         "application/x-www-form-urlencoded; charset=utf-8"
     )
+
+
+def test_uses_proxy_when_configured():
+    from urllib.request import ProxyHandler
+
+    client = Req(proxy="http://proxy.test:8080")
+    proxy_handlers = [
+        handler for handler in client._Req__opener.handlers
+        if isinstance(handler, ProxyHandler)
+    ]
+
+    assert len(proxy_handlers) == 1
+    assert proxy_handlers[0].proxies == {
+        "http": "http://proxy.test:8080",
+        "https": "http://proxy.test:8080",
+    }
+
+
+def test_does_not_use_proxy_when_proxy_is_none():
+    from urllib.request import ProxyHandler
+
+    client = Req()
+
+    assert not any(
+        isinstance(handler, ProxyHandler)
+        for handler in client._Req__opener.handlers
+    )
