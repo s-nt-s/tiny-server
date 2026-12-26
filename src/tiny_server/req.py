@@ -116,6 +116,68 @@ class Req:
         ))
         return url
 
+    def get(
+        self,
+        tp: type[T],
+        url: str,
+        headers: Optional[MutableMapping[str, str]] = None,
+        timeout: float = 20,
+        raise_if_http_error: bool = True,
+    ) -> T:
+        return self.requests(
+            "GET",
+            tp=tp,
+            url=url,
+            headers=headers,
+            timeout=timeout,
+            raise_if_http_error=raise_if_http_error,
+            data=None
+        )
+
+    def post(
+        self,
+        tp: type[T],
+        url: str,
+        headers: Optional[MutableMapping[str, str]] = None,
+        timeout: float = 20,
+        raise_if_http_error: bool = True,
+        data=None
+    ) -> T:
+        return self.requests(
+            "POST",
+            tp=tp,
+            url=url,
+            headers=headers,
+            timeout=timeout,
+            raise_if_http_error=raise_if_http_error,
+            data=RequestData(
+                data=data,
+                typ=RequestType.FORM
+            )
+        )
+
+    def json(
+        self,
+        tp: type[T],
+        url: str,
+        headers: Optional[MutableMapping[str, str]] = None,
+        timeout: float = 20,
+        raise_if_http_error: bool = True,
+        data=None
+    ) -> T:
+        return self.requests(
+            "POST",
+            tp=tp,
+            url=url,
+            headers=headers,
+            timeout=timeout,
+            raise_if_http_error=raise_if_http_error,
+            data=RequestData(
+                data=data,
+                typ=RequestType.JSON
+            )
+        )
+
     def requests(
         self,
         method: str,
